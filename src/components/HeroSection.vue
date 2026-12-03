@@ -1,84 +1,24 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
 import { Phone, MessageCircle, Gift, CheckCircle } from 'lucide-vue-next'
-import { useResponsiveImage } from '@/composables/useResponsiveImage'
-import { preloadImage } from '@/composables/useResourcePreload'
-
-const imageLoaded = ref(false)
-
-// 使用響應式圖片降低首屏 LCP
-const heroImage = useResponsiveImage({
-  baseUrl: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d',
-  widths: [640, 960, 1280, 1600, 1920],
-  alt: '背景圖',
-  sizes: '(max-width: 768px) 100vw, 1200px',
-  formats: 'auto'
-})
-
-// 預加載但僅在空閒時觸發，避免阻塞首屏
-onMounted(() => {
-  const preloadIdle = () => {
-    const commonImages = [
-      'https://images.unsplash.com/photo-1552664730-d307ca884978',
-      'https://images.unsplash.com/photo-1552581234-26160f608093',
-    ]
-    commonImages.forEach(img => preloadImage(`${img}?auto=format&fit=crop&w=960&q=70`))
-  }
-
-  if ('requestIdleCallback' in window) {
-    (window as any).requestIdleCallback(preloadIdle, { timeout: 3000 })
-  } else {
-    setTimeout(preloadIdle, 1800)
-  }
-})
 </script>
 
 <template>
   <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-28">
     <!-- Background -->
     <div class="absolute inset-0 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700"></div>
-    <!-- Background image with picture element for format optimization -->
-    <picture>
-      <!-- AVIF format (最優) -->
-      <source 
-        :srcset="heroImage.pictureSources.value[0]?.srcSet"
-        :type="heroImage.pictureSources.value[0]?.type"
-      />
-      <!-- WebP format (備選) -->
-      <source 
-        :srcset="heroImage.pictureSources.value[1]?.srcSet"
-        :type="heroImage.pictureSources.value[1]?.type"
-      />
-      <!-- Fallback JPEG -->
-      <img 
-        :src="heroImage.src.value"
-        :srcset="heroImage.srcSet.value"
-        :sizes="heroImage.sizes"
-        alt="背景圖"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        @load="imageLoaded = true"
-        :class="[
-          'absolute inset-0 w-full h-full object-cover opacity-10 transition-opacity duration-500',
-          imageLoaded ? 'opacity-10' : 'opacity-0'
-        ]"
-      />
-    </picture>
-    <!-- Blur placeholder (visible until image loads) -->
-    <div 
-      :class="[
-        'absolute inset-0 w-full h-full object-cover opacity-10 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 transition-opacity duration-500',
-        imageLoaded ? 'opacity-0' : 'opacity-100'
-      ]"
-    ></div>
-    
     <!-- Floating decorations -->
     <div class="absolute top-20 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div class="text-center">
+        <img
+          src="/images/dacang-logo-20261016.jpg"
+          alt="大倉代領股東紀念品標誌"
+          width="382"
+          height="324"
+          class="w-24 h-auto mx-auto mb-6 rounded-xl bg-white p-2"
+        />
         <!-- Badge -->
         <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white mb-6">
           <Gift class="w-5 h-5" />

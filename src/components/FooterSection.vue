@@ -58,7 +58,7 @@
             <li>📞 電話：0982-571-134（贊哥）</li>
             <li>💬 LINE：@792nvftc</li>
             <li>📧 Email：playegg903@gmail.com</li>
-            <li>📍 地址：板橋區民治街71巷58號1樓</li>
+            <li>📍 地址：台北市民生東路三段31號11樓</li>
           </ul>
         </div>
       </div>

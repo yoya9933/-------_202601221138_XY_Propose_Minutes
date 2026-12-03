@@ -25,7 +25,7 @@ import { Button } from '@/components/ui/button'
               </div>
               <div>
                 <h4 class="text-lg font-bold text-white mb-1">地址</h4>
-                <p class="text-white/80">板橋區民治街71巷58號1樓</p>
+                <p class="text-white/80">台北市民生東路三段31號11樓</p>
                 <p class="text-cyan-300 text-sm mt-1">（倉庫需預約）</p>
               </div>
             </div>
